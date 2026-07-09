@@ -176,7 +176,8 @@ body {
 .tc-page {
   max-width: var(--tc-max-width);
   margin: 0 auto;
-  padding: 0 var(--tc-space-2xl);
+  padding-left: var(--tc-space-2xl);
+  padding-right: var(--tc-space-2xl);
 }
 .tc-grid-2 {
   display: grid;
@@ -201,7 +202,8 @@ body {
     grid-template-columns: 1fr;
   }
   .tc-page {
-    padding: 0 var(--tc-space-md);
+    padding-left: var(--tc-space-md);
+    padding-right: var(--tc-space-md);
   }
   .tc-h1 {
     font-size: 34px;
