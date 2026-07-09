@@ -1,3 +1,5 @@
+import { ArrowIcon } from './icons.jsx'
+
 const steps = [
   {
     n: '01',
@@ -33,11 +35,15 @@ export default function Timeline() {
   return (
     <section className="tc-page py-2xl md:py-3xl" style={{ borderTop: '0.5px solid var(--tc-border)' }}>
       <p className="tc-subhead mb-md">What Happens Next</p>
-      <h2 className="tc-h2 max-w-content mb-xl">Programme Timeline</h2>
+      <h2 className="tc-h2 max-w-content mb-2xl">Programme Timeline</h2>
 
       <div className="tc-grid-4">
-        {steps.map((step) => (
+        {steps.map((step, i) => (
           <div key={step.n}>
+            <div className={`tc-timeline-track${i < steps.length - 1 ? ' has-connector' : ''}`}>
+              <span className={`tc-timeline-marker${step.critical ? ' is-critical' : ''}`} />
+              {i === steps.length - 1 && <ArrowIcon className="tc-timeline-arrow" />}
+            </div>
             <p className="tc-label mb-sm">{step.n}</p>
             <h3 className="tc-h3 mb-sm">{step.label}</h3>
             {step.critical ? (

@@ -221,6 +221,75 @@ body {
   color: #1a1a1a;
 }
 
+/* Why-section divided grid */
+.tc-why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 0.5px solid var(--tc-border);
+}
+.tc-why-grid > div {
+  padding: var(--tc-space-lg);
+  border-bottom: 0.5px solid var(--tc-border);
+}
+.tc-why-grid > div:last-child {
+  border-bottom: none;
+}
+@media (min-width: 769px) {
+  .tc-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tc-why-grid > div:nth-child(-n + 2) {
+    border-bottom: 0.5px solid var(--tc-border);
+  }
+  .tc-why-grid > div:nth-child(n + 3) {
+    border-bottom: none;
+  }
+  .tc-why-grid > div:nth-child(odd) {
+    border-right: 0.5px solid var(--tc-border);
+  }
+}
+
+/* Timeline connector */
+.tc-timeline-track {
+  position: relative;
+  height: 18px;
+  margin-bottom: var(--tc-space-md);
+}
+.tc-timeline-track.has-connector::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  right: calc(-1 * var(--tc-space-lg));
+  height: 1px;
+  background: var(--tc-stone);
+}
+.tc-timeline-marker {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--tc-chalk);
+  border: 1.5px solid var(--tc-ink);
+  transform: rotate(45deg);
+  z-index: 1;
+}
+.tc-timeline-marker.is-critical {
+  background: var(--tc-ink);
+}
+.tc-timeline-arrow {
+  position: absolute;
+  top: 3px;
+  left: 20px;
+}
+@media (max-width: 768px) {
+  .tc-timeline-track.has-connector::before,
+  .tc-timeline-arrow {
+    display: none;
+  }
+}
+
 /* Acid Lime — Pattern A: black container with lime text (max 2 uses per page) */
 .tc-lime-badge {
   background: #000;
