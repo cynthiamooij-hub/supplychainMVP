@@ -33,29 +33,31 @@ const steps = [
 
 export default function Timeline() {
   return (
-    <section className="tc-page py-2xl md:py-3xl" style={{ borderTop: '0.5px solid var(--tc-border)' }}>
-      <p className="tc-subhead mb-md">What Happens Next</p>
-      <h2 className="tc-h2 max-w-content mb-2xl">Programme Timeline</h2>
+    <section style={{ borderTop: '0.5px solid var(--tc-border)' }}>
+      <div className="tc-page py-2xl md:py-3xl">
+        <p className="tc-subhead mb-md">What Happens Next</p>
+        <h2 className="tc-h2 max-w-content mb-2xl">Programme Timeline</h2>
 
-      <div className="tc-grid-4">
-        {steps.map((step, i) => (
-          <div key={step.n}>
-            <div className={`tc-timeline-track${i < steps.length - 1 ? ' has-connector' : ''}`}>
-              <span className={`tc-timeline-marker${step.critical ? ' is-critical' : ''}`} />
-              {i === steps.length - 1 && <ArrowIcon className="tc-timeline-arrow" />}
-            </div>
-            <p className="tc-label mb-sm">{step.n}</p>
-            <h3 className="tc-h3 mb-sm">{step.label}</h3>
-            {step.critical ? (
-              <div className="tc-lime-badge mb-sm">
-                <span>{step.when}</span>
+        <div className="tc-grid-4">
+          {steps.map((step, i) => (
+            <div key={step.n}>
+              <div className={`tc-timeline-track${i < steps.length - 1 ? ' has-connector' : ''}`}>
+                <span className={`tc-timeline-marker${step.critical ? ' is-critical' : ''}`} />
+                {i === steps.length - 1 && <ArrowIcon className="tc-timeline-arrow" />}
               </div>
-            ) : (
-              <p className="tc-body-strong mb-sm">{step.when}</p>
-            )}
-            <p className="tc-body">{step.body}</p>
-          </div>
-        ))}
+              <p className="tc-label mb-sm">{step.n}</p>
+              <h3 className="tc-h3 mb-sm">{step.label}</h3>
+              {step.critical ? (
+                <div className="tc-lime-badge mb-sm">
+                  <span>{step.when}</span>
+                </div>
+              ) : (
+                <p className="tc-body-strong mb-sm">{step.when}</p>
+              )}
+              <p className="tc-body">{step.body}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )

@@ -22,20 +22,22 @@ const resources = [
 export default function ResourcesFooter() {
   return (
     <>
-      <section className="tc-page py-2xl md:py-3xl" style={{ borderTop: '0.5px solid var(--tc-border)' }}>
-        <p className="tc-subhead mb-lg">Resources</p>
-        <div className="tc-grid-3">
-          {resources.map((r) => (
-            <a
-              key={r.label}
-              href={r.href}
-              download={r.download || undefined}
-              className="tc-card flex items-center justify-between"
-            >
-              <span className="tc-body-strong">{r.label}</span>
-              <span className="tc-label">{r.download ? 'Download' : 'Email'}</span>
-            </a>
-          ))}
+      <section style={{ borderTop: '0.5px solid var(--tc-border)' }}>
+        <div className="tc-page py-2xl md:py-3xl">
+          <p className="tc-subhead mb-lg">Resources</p>
+          <div className="tc-grid-3">
+            {resources.map((r) => (
+              <a
+                key={r.label}
+                href={r.href}
+                download={r.download || undefined}
+                className="tc-card flex items-center justify-between"
+              >
+                <span className="tc-body-strong">{r.label}</span>
+                <span className="tc-label">{r.download ? 'Download' : 'Email'}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 

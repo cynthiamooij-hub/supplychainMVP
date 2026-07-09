@@ -25,23 +25,25 @@ const points = [
 
 export default function WhySection() {
   return (
-    <section className="tc-page py-2xl md:py-3xl">
-      <p className="tc-subhead mb-md">Why We're Asking</p>
-      <h2 className="tc-h2 max-w-content mb-xl">
-        Your data closes the gap between our ambition and our visibility.
-      </h2>
+    <section style={{ background: 'var(--tc-linen)', borderTop: '0.5px solid var(--tc-border)' }}>
+      <div className="tc-page py-2xl md:py-3xl">
+        <p className="tc-subhead mb-md">Why We're Asking</p>
+        <h2 className="tc-h2 max-w-content mb-xl">
+          Your data closes the gap between our ambition and our visibility.
+        </h2>
 
-      <div className="tc-why-grid">
-        {points.map((point) => {
-          const Icon = point.icon
-          return (
-            <div key={point.title}>
-              <Icon className="mb-md" />
-              <h3 className="tc-h3 mb-sm">{point.title}</h3>
-              <p className="tc-body">{point.body}</p>
-            </div>
-          )
-        })}
+        <div className="tc-why-grid">
+          {points.map((point) => {
+            const Icon = point.icon
+            return (
+              <div key={point.title}>
+                <Icon className="mb-md" />
+                <h3 className="tc-h3 mb-sm">{point.title}</h3>
+                <p className="tc-body">{point.body}</p>
+              </div>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
